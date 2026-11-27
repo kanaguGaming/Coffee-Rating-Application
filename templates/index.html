@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roast &amp; Rank — Coffee Rating Application</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-badge">Specialty Coffee Leaderboard</div>
+            <h1>Roast &amp; Rank</h1>
+            <p class="hero-subtitle">
+                Cast a vote for your favorite coffee. Every click updates the SQLite database in real time.
+            </p>
+            <div class="summary-strip" aria-label="Voting summary">
+                <div class="stat-pill">
+                    <span class="stat-label">Menu Items</span>
+                    <span class="stat-value">${item_count}</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label">Total Votes</span>
+                    <span class="stat-value">${total_votes}</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label">Top Blend</span>
+                    <span class="stat-value">${top_coffee}</span>
+                </div>
+            </div>
+        </header>
+
+        ${banner_html}
+
+        <main class="content">
+            <section class="toolbar" aria-label="Sort options">
+                <h2 class="section-title">Coffee Menu</h2>
+                <nav class="sort-tabs" aria-label="Sort coffees by">
+                    <a href="/?sort=votes" class="sort-link ${sort_votes_active}">Most Voted</a>
+                    <a href="/?sort=name" class="sort-link ${sort_name_active}">A–Z</a>
+                    <a href="/?sort=newest" class="sort-link ${sort_newest_active}">Newest</a>
+                </nav>
+            </section>
+
+            <section class="coffee-list" aria-label="Coffee items">
+                ${items_html}
+            </section>
+
+            <section class="add-card" aria-labelledby="add-coffee-heading">
+                <div class="add-card-header">
+                    <h2 id="add-coffee-heading">Suggest a Coffee</h2>
+                    <p>Add another roast to the database and open it for voting.</p>
+                </div>
+                <form action="/items" method="post" class="add-form">
+                    <input type="hidden" name="sort" value="${current_sort}">
+                    <div class="form-grid">
+                        <label class="field">
+                            <span>Coffee Name *</span>
+                            <input type="text" name="name" placeholder="e.g. Kenyan AA" maxlength="80" required>
+                        </label>
+                        <label class="field">
+                            <span>Origin</span>
+                            <input type="text" name="origin" placeholder="e.g. Kenya" maxlength="60">
+                        </label>
+                        <label class="field">
+                            <span>Roast Level</span>
+                            <select name="roast">
+                                <option value="Light Roast">Light Roast</option>
+                                <option value="Medium Roast" selected>Medium Roast</option>
+                                <option value="Medium-Dark">Medium-Dark</option>
+                                <option value="Dark Roast">Dark Roast</option>
+                            </select>
+                        </label>
+                        <label class="field field-wide">
+                            <span>Tasting Notes</span>
+                            <input type="text" name="description" placeholder="e.g. Blackcurrant, grapefruit, crisp finish" maxlength="160">
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-secondary">Add to Menu</button>
+                </form>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>Powered by Python &amp; SQLite • Pure HTML &amp; CSS</span>
+        </footer>
+    </div>
+</body>
+</html>
